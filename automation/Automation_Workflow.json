@@ -1,0 +1,50 @@
+{
+  "name": "Lead capture and follow-up reminder",
+  "note": "Conceptual n8n blueprint, not direct import JSON; configure nodes and credentials in n8n editor.",
+  "nodes": [
+    {
+      "name": "Form Trigger",
+      "purpose": "Capture lead details, source, need, consent and preferred channel"
+    },
+    {
+      "name": "Validate",
+      "purpose": "Validate mandatory fields and consent"
+    },
+    {
+      "name": "Google Sheets Append",
+      "purpose": "Store synthetic test lead and timestamp"
+    },
+    {
+      "name": "Category Rules",
+      "purpose": "Apply transparent priority rules"
+    },
+    {
+      "name": "Assign Owner",
+      "purpose": "Round-robin or workload-aware assignment"
+    },
+    {
+      "name": "Notify Sales Owner",
+      "purpose": "Send notification with minimal lead details"
+    },
+    {
+      "name": "Wait / Reminder",
+      "purpose": "Wait until follow-up due date; check status before reminder"
+    },
+    {
+      "name": "Update Lead",
+      "purpose": "Update stage and next action after agent review"
+    }
+  ],
+  "connections": [
+    "Form Trigger -> Validate",
+    "Valid -> Sheets Append -> Category Rules -> Assign Owner -> Notify -> Reminder -> Update Lead",
+    "Invalid or no consent -> exception path / no marketing message"
+  ],
+  "controls": [
+    "Use synthetic data only",
+    "Credential manager; never hard-code secrets",
+    "Deduplicate and make updates idempotent",
+    "Add retry/error workflow and manual fallback",
+    "Respect consent and opt-out"
+  ]
+}

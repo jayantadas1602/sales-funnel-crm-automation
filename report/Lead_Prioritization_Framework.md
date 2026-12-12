@@ -1,0 +1,2 @@
+# Lead Prioritisation Framework
+Proposed 100-point explainable score (requires CRM fields not present in this sample): ICP/industry fit 0–30; stated need and intent 0–25; budget and timeline 0–20; consented engagement 0–15; source reliability 0–10. Bands: High ≥70; Medium 40–69; Low <40. Missing fields should show incomplete, not silently score zero. Permit documented human override; do not infer sensitive attributes. This is a proposed framework, not a score computed from this dataset.

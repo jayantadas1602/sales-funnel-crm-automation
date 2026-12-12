@@ -1,0 +1,12 @@
+{
+  "data_status": "synthetic",
+  "total": 3200,
+  "qualified": 1563,
+  "meetings": 1195,
+  "proposals": 778,
+  "won": 109,
+  "win_rate": 0.0340625,
+  "avg_response_minutes": 30.05890625,
+  "within_15_min_sla": 0.298125,
+  "won_revenue_inr": 16988400
+}
